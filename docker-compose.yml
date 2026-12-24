@@ -1,0 +1,108 @@
+name: lendestra
+
+x-env: &env
+  SECRET_KEY: ${SECRET_KEY:?add the secrets to .env, see .env.example}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?add the secrets to .env, see .env.example}
+  PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8000}
+  TRUSTED_PROXIES: ${TRUSTED_PROXIES:-0}
+  DEBUG: ${DEBUG:-0}
+  DEMO_MODE: ${DEMO_MODE:-0}
+
+x-app: &app
+  image: lendestra
+  build:
+    context: .
+    target: app
+  restart: unless-stopped
+  environment: *env
+
+services:
+  db:
+    image: postgres:19.0-alpine
+    restart: unless-stopped
+    mem_limit: 384m
+    environment:
+      POSTGRES_DB: lendestra
+      POSTGRES_USER: lendestra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?add the secrets to .env, see .env.example}
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: the temporary server of the first start listens on the socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lendestra"]
+      interval: 2s
+      retries: 60
+
+  web:
+    <<: *app
+    mem_limit: 384m
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  scheduler:
+    <<: *app
+    mem_limit: 192m
+    init: true # so that `stop` ends the job loop at once
+    command: ["python", "manage.py", "run_jobs", "--loop"]
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,sys,time; sys.exit(time.time() - os.path.getmtime('/tmp/heartbeat') > 180)"]
+      interval: 5s
+      retries: 30
+
+  test:
+    image: lendestra-test
+    build:
+      context: .
+      target: test
+    profiles: [test]
+    mem_limit: 512m
+    environment: *env
+    command: ["sh", "-c", "ruff check . && python manage.py makemigrations --check --dry-run && python manage.py test"]
+    depends_on:
+      db:
+        condition: service_healthy
+      test-web:
+        condition: service_completed_successfully
+
+  test-web:
+    image: lendestra-test-web
+    build:
+      context: .
+      target: node
+    profiles: [test]
+    mem_limit: 768m
+    command: ["sh", "-c", "npx tsc && npx vitest run"]
+
+  # The browser flow, against the running `web`: docker compose run --rm --build e2e
+  # It needs a staff account, made with `createsuperuser`, and leaves two accounts and a repaid loan behind.
+  e2e:
+    image: lendestra-e2e
+    build:
+      context: .
+      target: e2e
+    profiles: [e2e]
+    mem_limit: 1g
+    shm_size: 256m
+    init: true
+    # The app is then at http://localhost:8000, as a person sees it. Chromium forces HTTPS on the name "web".
+    network_mode: service:web
+    environment:
+      E2E_STAFF_EMAIL: ${E2E_STAFF_EMAIL:-}
+      E2E_STAFF_PASSWORD: ${E2E_STAFF_PASSWORD:-}
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  postgres:

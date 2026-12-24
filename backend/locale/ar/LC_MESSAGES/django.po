@@ -1,0 +1,96 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid "Wrong email or password."
+msgstr "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+
+msgid "The security token is missing or out of date. Reload the page and try again."
+msgstr "رمز الأمان مفقود أو منتهي الصلاحية. أعد تحميل الصفحة ثم حاول مرة أخرى."
+
+msgid "The wallet does not hold that much."
+msgstr "رصيد المحفظة لا يكفي لهذا المبلغ."
+
+msgid "This deposit would pass the daily deposit limit."
+msgstr "هذا الإيداع يتجاوز الحد اليومي للإيداع."
+
+msgid "This request needs an Idempotency-Key header."
+msgstr "هذا الطلب يحتاج إلى ترويسة Idempotency-Key."
+
+msgid "This Idempotency-Key was already used for a different request."
+msgstr "استُخدم مفتاح Idempotency-Key هذا من قبل لطلب مختلف."
+
+msgid "Check the highlighted fields."
+msgstr "راجع الحقول المحددة."
+
+msgid "An account with this email already exists."
+msgstr "يوجد حساب مسجل بهذا البريد الإلكتروني."
+
+msgid "This is not your current password."
+msgstr "هذه ليست كلمة مرورك الحالية."
+
+msgid "The request could not be read."
+msgstr "تعذرت قراءة الطلب."
+
+msgid "You may not do that."
+msgstr "غير مسموح لك بهذا الإجراء."
+
+msgid "Not found."
+msgstr "غير موجود."
+
+msgid "Something went wrong on our side."
+msgstr "حدث خطأ لدينا."
+
+msgid "Your identity is already being checked or has been approved."
+msgstr "هويتك قيد المراجعة أو تمت الموافقة عليها بالفعل."
+
+msgid "This request has already been decided."
+msgstr "تم البت في هذا الطلب من قبل."
+
+msgid "You may not decide on your own identity."
+msgstr "لا يمكنك البت في هويتك بنفسك."
+
+msgid "Your figures do not qualify for a loan yet."
+msgstr "بياناتك لا تؤهلك للحصول على قرض حتى الآن."
+
+msgid "You already have a loan that is open or being repaid."
+msgstr "لديك بالفعل قرض مفتوح أو قيد السداد."
+
+msgid "This amount cannot be repaid in equal instalments over this term."
+msgstr "لا يمكن سداد هذا المبلغ على أقساط متساوية خلال هذه المدة."
+
+msgid "This loan is no longer open."
+msgstr "لم يعد هذا القرض مفتوحًا."
+
+msgid "That is more than the loan still needs."
+msgstr "هذا أكثر مما يحتاجه القرض."
+
+msgid "The smallest share is $25.00, unless less than that is left."
+msgstr "أقل حصة هي 25.00 دولارًا، إلا إذا كان المتبقي أقل من ذلك."
+
+msgid "Your identity must be approved first."
+msgstr "يجب الموافقة على هويتك أولًا."
+
+#, python-format
+msgid "The most you can borrow is $%(max)s."
+msgstr "أقصى مبلغ يمكنك اقتراضه هو %(max)s دولار."
+
+msgid "You must be at least 18 years old."
+msgstr "يجب ألا يقل عمرك عن 18 عامًا."
+
+msgid "Say why, so that the person can fix it."
+msgstr "اذكر السبب حتى يتمكن الشخص من تصحيحه."
+
+msgid "This loan has nothing to repay."
+msgstr "ليس على هذا القرض ما يُسدَّد."
+
+msgid "That is more than can be paid now. Pay off the loan to settle all of it."
+msgstr "المبلغ أكبر مما يمكن دفعه الآن. لتسوية القرض كله استخدم السداد المبكر."
+
+msgid "The payoff amount has changed. Check the new figure."
+msgstr "تغيّر مبلغ السداد المبكر. راجع المبلغ الجديد."
+
+msgid "The maximum exposure cannot be less than the amount per loan."
+msgstr "لا يمكن أن يقل الحد الأقصى للمبالغ المستثمرة عن المبلغ لكل قرض."
